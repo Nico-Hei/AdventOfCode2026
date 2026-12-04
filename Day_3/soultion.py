@@ -22,11 +22,11 @@ def load_map(map):
 
 def filter_map(map, map_filtered):
     for row in map:
-        new_row = []
+        new_row = [] # rows only x values, row values are row index + 1
         index = 0
         for item in row:
             if item == "#":
-                new_row.append([map.index(row), index])
+                new_row.append(index)
             index += 1
             
         map_filtered.append(new_row)
@@ -35,20 +35,26 @@ load_map(map)
 filter_map(map,  map_filtered)
 
 # map: [[".","#"...],[...]]
-# map_filtered: [[0,11],[0,13],...[52,1],...] positions of trees
+# map_filtered: [[11,12,34,...],[39,42,...]] positions of trees
 
 # end_row = max(map_filtered)[0][0]
 
-for tree in map_filtered:
-    base = tree
-    for tree2 in map_filtered:
-        if tree2 == base:
-            continue
-        if tree2[0] == base[0]:
-            for tree3 in map_filtered:
-                if tree2 == base or tree3 == base:
-                    continue
-                if tree3[1] == tree2[1]:
-                    squares += 1
+for row in map_filtered:
+    for tree in row:
+        if len(row) < 2:
+            break
+        base = tree
+        second = row[1]
+        distance = second - base
+
+        try:
+            map_filtered[distance][base] and map_filtered[distance][second]
+            squares += 1 
+            print("Yes")
+        except:
+            None
+
+        row.pop(0)
+    map_filtered.pop(0)
 
 print(squares)
